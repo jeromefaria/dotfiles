@@ -27,9 +27,16 @@ on:
     # one — see install_packages in scripts/install.sh). Doubling up would put
     # 470 packages behind a single timeout.
     #
-    # 05:17 for no reason beyond staying off the hour everything else runs on.
-    - cron: '17 5 * * 1'
-    - cron: '17 5 * * 4'
+    # 22:17 rather than the early morning: GitHub defers `schedule` events on
+    # public repositories under load, and every run here has started 8-11h
+    # after its cron, drifting later over time. 05:17 was therefore landing in
+    # the European afternoon — peak contention for macOS arm64 runners — and
+    # two consecutive runs were dropped outright with "job was not acquired by
+    # Runner of type hosted", so no step executed at all. A late-evening
+    # dispatch queues into a quieter window. GitHub still promises nothing
+    # about when a scheduled run actually fires.
+    - cron: '17 22 * * 1'
+    - cron: '17 22 * * 4'
   workflow_dispatch:
     inputs:
       profile:
@@ -41,7 +48,7 @@ on:
 
 jobs:
   install:
-    name: Install the ${{ github.event.inputs.profile || (github.event.schedule == '17 5 * * 4' && 'personal' || 'work') }} profile
+    name: Install the ${{ github.event.inputs.profile || (github.event.schedule == '17 22 * * 4' && 'personal' || 'work') }} profile
     runs-on: macos-latest
     # 120 rather than 90: the personal profile installs 326 packages against
     # work's 144, and the bound has to fit the larger of the two runs.
@@ -50,7 +57,7 @@ jobs:
     # identified by which cron expression fired. Resolved once here so the
     # install step and the layout assertion cannot disagree about it.
     env:
-      PROFILE: ${{ github.event.inputs.profile || (github.event.schedule == '17 5 * * 4' && 'personal' || 'work') }}
+      PROFILE: ${{ github.event.inputs.profile || (github.event.schedule == '17 22 * * 4' && 'personal' || 'work') }}
     steps:
       - uses: actions/checkout@v7
 
