@@ -29,9 +29,15 @@ Usage:
   sync-packages.py --json          Machine-readable output, for CI
 
 Exit codes:
-  0  everything installed is categorised (or --apply wrote the suggestions)
+  0  nothing left that this script can place on its own
   1  a setup error: no brew, or no Brewfiles where expected
-  2  drift was found and left unwritten (report mode only)
+  2  placeable suggestions were found and left unwritten (report mode only)
+
+Only the suggested bucket moves the exit code. A needs-a-decision or taps
+entry still exits 0, deliberately: those need a person, and a gate that stays
+red until someone triages thirty packages is a gate that gets switched off.
+Read the summary, not the exit code, to judge whether the Brewfiles are
+complete.
 
 Testing hooks (used by scripts/test-sync-packages.py, never in normal use):
   SYNC_PACKAGES_DIR    directory holding the Brewfile.* files

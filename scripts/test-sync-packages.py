@@ -448,6 +448,29 @@ class ExitCodeTests(unittest.TestCase):
         )
         self.assertEqual(code, 2)
 
+    def test_undecided_packages_still_exit_zero(self):
+        """Deliberate: these need a person, and a permanently red gate is noise.
+
+        Pinned because the docstring originally claimed 0 meant "everything is
+        categorised", which this case disproves.
+        """
+        code = self.run_main(
+            {"dev": ['brew "ripgrep"']},
+            [{"kind": "brew", "name": "ripgrep"},
+             {"kind": "brew", "name": "bento4", "description": "MP4 library"}],
+            [],
+        )
+        self.assertEqual(code, 0)
+
+    def test_unlisted_tap_still_exits_zero(self):
+        code = self.run_main(
+            {"dev": ['brew "ripgrep"']},
+            [{"kind": "brew", "name": "ripgrep"},
+             {"kind": "tap", "name": "someone/tap"}],
+            [],
+        )
+        self.assertEqual(code, 0)
+
     def test_apply_exits_zero(self):
         code = self.run_main(
             {"dev": ['brew "ripgrep"']},
