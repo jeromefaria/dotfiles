@@ -27,7 +27,7 @@ windows:
       pre: cd ~
       panes:
         - musikcube
-        - "if test -d /Volumes/Media/Music/FLAC/; then nicotine; else echo 'Music library not available'; fi"
+        # - "if test -d /Volumes/Media/Music/FLAC/; then nicotine; else echo 'Music library not available'; fi"
   - audio:
       pre: cd /Volumes/Audio/Audio
       panes:
