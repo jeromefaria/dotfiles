@@ -107,6 +107,7 @@ jobs:
           scripts/test-audio-backup.sh
           scripts/test-audio-volume-guard.sh
           scripts/test-tm-backup-staleness.sh
+          scripts/test-max-packages.sh
           mail/scripts/test-manage-sync.sh
           python3 scripts/test-audio-plugin-cleanup.py
           terminal/zsh/test-newgig.sh

@@ -24,6 +24,7 @@ This directory contains utility scripts for managing your dotfiles installation.
 - **`macos-setup.sh`** - macOS-specific system configuration; orchestrates the modular `macos/` scripts below
 - **`arturia-fix-presets.py`** - Reorganizes the Arturia preset library on the external audio drive
 - **`audio-plugin-cleanup.py`** - Detects and removes VST2 plugins that have a VST3 twin (dry-run / trash / rm modes)
+- **`max-packages.sh`** - Moves Max packages out of `~/Documents/Max 9/Packages`, which is an iCloud Drive folder, into the system-wide `/Users/Shared/Max 9/Packages`. iCloud evicts the contents under "Optimize Mac Storage", so Max re-downloads them before it can resolve a package — 8,664 files / 1.76 GiB here, and two packages that never registered at all because Max scanned them as placeholders. Verifies each copy by recursive SHA-256 before retiring the original to the Trash, and refuses to move a package the running Max has open. Max's Package Manager always installs to the iCloud folder, so this is run after installing one
 
 ### macOS Modules (`macos/`)
 
