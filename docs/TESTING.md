@@ -17,6 +17,8 @@ This repo ships test suites for the scripts that mutate external state — file 
 | `scripts/test-yazi-keymap.sh` | 6 tests / 9 assertions | `config/yazi/keymap.toml` — that it parses, that every section only `prepend_keymap`s rather than replacing the default keymap (it used to replace it in all six sections, restating 63 defaults while 102 others went silently unavailable), that no renamed section name (`[select]`, `[completion]`, `[manager]`) or renamed command (`peek`, `tasks_show`, `copy dirname`, `search fd`, `--dir_first`, `--confirm`, `--state=true`) comes back, and — against `terminal/zsh/zshrc` — that every `$VAR` the keymap names is exported there and that no `folders.sh` alias spells out a path zshrc already names. yazi ignores a binding it cannot parse without reporting anything, which is why the shape needs a gate |
 | `scripts/test-install-seed-templates.sh` | 7 tests / 15 assertions | `scripts/install.sh::seed_templates` — new-destination copy + content fidelity, destination-exists skip, `DRY_RUN` no-write, mixed-state counts + summary, filenames-with-spaces round-trip, cp-failure isolation (one failure doesn't abort the loop), and — against the real repo, not the sandbox — that every `config/**/*.template` has a gitignored destination, since seeding writes into the working tree (TEST 7) |
 | `scripts/test-tm-backup-staleness.sh` | 12 tests / 20 assertions | `scripts/tm-backup-staleness-check.sh` — fresh-within-threshold no-op, stale-beyond-threshold notify (title + body), destination-unreachable path (both sources dry), cooldown suppression within window, cooldown-expired re-notify + marker-lives-in-STATE_DIR assertion, `--check` mode exit code by freshness + no notify, one-time LOG_DIR → STATE_DIR marker migration (old marker removed, new marker keeps original timestamp, cooldown honoured post-migration), `TM_NOTIFY_ENABLED=0` silences everything, and the Full-Disk-Access fallback: tmutil refused + fresh preferences raises no false alarm and logs its source, tmutil refused + stale preferences still detects staleness from SnapshotDates rather than the newer AttemptDates, tmutil preferred over preferences when permitted, newest success across destinations beats the first listed. `tmutil` and `terminal-notifier` mocked; `defaults`/`plutil` real, driven by a fixture plist |
+| `scripts/test-max-packages.sh` | 13 tests | `scripts/max-packages.sh` — status on an empty and a populated iCloud folder, `--dry-run` leaving both folders untouched, the guard that refuses to move a package a running Max holds open (and says why), a move verified by recursive SHA-256 with the original retired to the Trash rather than deleted, the relaunch reminder, idempotency on a second run, and clean errors for a missing shared folder and a missing command. `pgrep`/`lsof` stubbed on an isolated PATH so the open-file guard is driven both ways — the mock emits real package paths, because a placeholder string made the guard read as working while it silently never matched |
+| `scripts/test-sync-packages.py` | 50 unittest cases | `packages/sync-packages.py` — the two keying rules the report depends on (a formula collapses to its bare name so a tap-qualified Brewfile line matches a bare install; a tap does not, since `nikitabobko/aerospace` reduced to `aerospace` made all nine taps read as stale), that staleness is judged against everything installed rather than `brew leaves` (which made `curl`, `tree`, `ffmpeg` and `tmux` read as uninstalled while in the Cellar), description-based routing per category, that a weak match refuses to guess, that nothing routes to `base`, the library/version-pin dependency filter, that `--apply` only ever appends and never writes the unclear or dependency buckets, that `packages/sync-ignore` suppresses a package in both directions, and the exit codes CI reads |
 | `mail/scripts/test-manage-sync.sh` | 10 tests / 10 assertions | `mail/scripts/manage-sync.sh` lifecycle (status/start/stop/restart/logs) with a mocked `launchctl` |
 | `terminal/zsh/test-config.sh` | 53 assertions | zsh config loads cleanly with the modular `aliases/` + `functions/` layout |
 | `terminal/zsh/test-newgig.sh` | 7 tests / 14 assertions | `functions/dev.sh::newgig` — scaffold shape (with/without project), refuses existing dir, input validation for client + project names, template interpolation, rollback on mid-write failure |
@@ -118,7 +120,9 @@ scripts/test-health-check.sh
 scripts/test-yazi-keymap.sh
 scripts/test-notify.sh
 scripts/test-tm-backup-staleness.sh
+scripts/test-max-packages.sh
 python3 scripts/test-audio-plugin-cleanup.py
+python3 scripts/test-sync-packages.py
 mail/scripts/test-manage-sync.sh
 terminal/zsh/test-config.sh
 terminal/zsh/test-newgig.sh
@@ -161,7 +165,7 @@ Exit code is `0` on success, non-zero on any failure. The shell suites print per
 - `scripts/uninstall.sh`, `scripts/restore.sh` — admin/repair tools, one-shot
 - `scripts/update-music-plugins.sh`, `scripts/sync-portable-configs.sh`, `scripts/arturia-fix-presets.py`
 - `mail/scripts/sync-mail.sh` (drives real `mbsync`), `mail/scripts/setup-gmail-sync.sh` (one-shot setup)
-- `packages/install-packages.sh` and `packages/sync-packages.sh` (thin wrappers over `brew bundle`)
+- `packages/install-packages.sh` (thin wrapper over `brew bundle`)
 - Individual zsh `aliases/` and `functions/` shims beyond config-load
 
 The shape is deliberate: every script that mutates external state has a test; the ones that wrap `defaults write` or one-shot install commands don't.

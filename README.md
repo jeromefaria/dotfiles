@@ -254,12 +254,22 @@ install profile.
 ### Find Uncategorised Packages
 
 ```bash
-./packages/sync-packages.sh
+./packages/sync-packages.sh            # report
+./packages/sync-packages.sh --apply    # write the suggestions in
 ```
 
-Compares what's installed against the Brewfiles and reports packages in
-neither — and packages in a Brewfile that are no longer installed. It only
-reports; adding them to the right category is a manual edit.
+Reports packages you installed on purpose that no Brewfile lists, grouped by
+the category each one most likely belongs to — guessed from its own Homebrew
+description — plus Brewfile entries that are no longer installed.
+
+`--apply` appends each suggestion to its category file in a dated block for
+review. It never removes or reorders anything, so a wrong guess is one line to
+move. Packages it cannot place confidently, and libraries that something else
+pulled in, are reported but never written.
+
+`packages/sync-ignore` records the decisions you don't want asked again — an
+orphaned build library the classifier keeps offering, or a Brewfile line whose
+app is installed outside Homebrew and so always reads as missing.
 
 See [packages/README.md](packages/README.md) for the category breakdown.
 

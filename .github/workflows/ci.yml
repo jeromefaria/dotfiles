@@ -110,6 +110,7 @@ jobs:
           scripts/test-max-packages.sh
           mail/scripts/test-manage-sync.sh
           python3 scripts/test-audio-plugin-cleanup.py
+          python3 scripts/test-sync-packages.py
           terminal/zsh/test-newgig.sh
           terminal/zsh/test-media-stack.sh
 

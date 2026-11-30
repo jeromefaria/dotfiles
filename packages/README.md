@@ -26,7 +26,9 @@ packages/
 │   ├── full.txt           # Everything
 │   └── custom-example.txt # Create your own!
 ├── install-packages.sh     # Install packages
-└── sync-packages.sh        # Sync installed packages
+├── sync-packages.sh        # Entry point (wrapper)
+├── sync-packages.py        # Reports drift and suggests categories
+└── sync-ignore             # Packages the report should stop asking about
 ```
 
 ## Quick Start
@@ -188,9 +190,13 @@ Then install it:
    ./packages/sync-packages.sh
    ```
 
-3. The script will show new packages not in any category
+3. The script groups them under the category it thinks each belongs to
 
-4. Manually add them to the appropriate `Brewfile.<category>`
+4. Either move them by hand, or let `--apply` append them and then review:
+   ```bash
+   ./packages/sync-packages.sh --apply
+   git diff packages/
+   ```
 
 5. Commit the changes:
    ```bash
@@ -206,9 +212,47 @@ Run sync periodically to check for changes:
 ```
 
 This shows:
-- New packages you've installed
-- Packages in Brewfiles but not installed
-- Summary of what's out of sync
+- Packages you installed on purpose that no Brewfile lists, grouped by
+  suggested category
+- Packages it could not place confidently — these need your decision
+- Packages that look like dependencies rather than choices (a formula with no
+  executables, or an `@version` pin); these do not belong in a Brewfile, since
+  `brew install` fetches them again on its own
+- Taps that are not listed, kept separate because a tap belongs in whichever
+  file lists a package from it
+- Brewfile entries that are no longer installed
+- A summary, and exit code 2 when there is drift left unwritten
+
+Flags: `--apply` to write the suggestions in, `--show-deps` to see the
+dependency bucket in full, `--json` for machine-readable output.
+
+### sync-ignore
+
+`packages/sync-ignore` records the decisions you don't want re-litigated, in
+both directions — suggestions the classifier would keep offering, and Brewfile
+lines the stale check would keep flagging:
+
+```
+brew berkeley-db        # key/value store — nothing installed links it
+cask google-chrome      # /Applications/Google Chrome.app, direct download
+```
+
+Two kinds of entry earn a place:
+
+- **Orphaned build libraries.** Installed on request, depended on by nothing, so
+  `brew leaves` reports them — but they are leftovers from software since
+  removed. Listing them would pin a build detail on every fresh machine.
+- **Apps installed outside Homebrew.** The Brewfile line is still the right
+  record of intent, but `brew list --cask` will never see the app, so the stale
+  check would flag it on every run.
+
+Without this file the report silts back up into the thing nobody reads.
+
+Two things it deliberately does *not* do: judge against `brew leaves` when
+deciding whether a listed package is still installed (a Brewfile legitimately
+lists packages that later became somebody's dependency), and route anything to
+`Brewfile.base` — "essential on any machine" is a judgement about how the
+machine is used, which no package description carries.
 
 ### Updating Packages
 
@@ -351,9 +395,10 @@ vim packages/Brewfile.<category>
 When adding new packages:
 
 1. Install the package normally with brew
-2. Run `sync-packages.sh` to find it
-3. Add it to the appropriate category Brewfile
-4. Add a comment if the purpose isn't obvious
+2. Run `sync-packages.sh` to find it and see its suggested category
+3. Add it to that Brewfile, or run `--apply` and check the diff
+4. Add a comment if the purpose isn't obvious (`--apply` fills one in from the
+   Homebrew description)
 5. Commit with a clear message
 
 ## Resources

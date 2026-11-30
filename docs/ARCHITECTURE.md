@@ -256,7 +256,7 @@ bundle` fails with "No Brewfile found" — always go through
 
 **Workflow:**
 1. Edit package categories in `packages/Brewfile.*`
-2. Run `packages/sync-packages.sh` to find anything uncategorised
+2. Run `packages/sync-packages.sh` to find anything uncategorised (`--apply` writes the suggestions in)
 3. Run `packages/install-packages.sh --profile <name>` to install
 4. Shell aliases auto-detect and activate
 

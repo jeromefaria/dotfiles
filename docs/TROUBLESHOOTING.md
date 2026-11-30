@@ -740,8 +740,13 @@ cd ~/dotfiles/packages
 ```
 
 **This will show:**
-- Packages installed but not in Brewfiles
+- Packages installed on purpose that no Brewfile lists, grouped by the category
+  each most likely belongs to
 - Packages in Brewfiles but not installed
+- Packages that look like dependencies rather than choices, which do not belong
+  in a Brewfile at all
+
+Add `--apply` to append the suggestions to their category files for review.
 
 ---
 
