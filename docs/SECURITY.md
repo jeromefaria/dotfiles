@@ -6,7 +6,7 @@ Outstanding security obligations and a log of leaked-and-rotated credentials. Th
 
 Anything in this section is a personal todo that survives shell history and conversation rot.
 
-- [ ] **Rotate the Discogs personal API token** at https://www.discogs.com/settings/developers. The previous token was committed in plaintext in `config/beets/config.yaml:143` (added in commit `f9e96e8`, removed in `cba64e4`). It remains valid in git history at every commit from `f9e96e8` up to `cba64e4` until rotated at the upstream.
+- None. Closed items move to the table below.
 
 ## Resolved actions
 
@@ -15,6 +15,7 @@ Anything in this section is a personal todo that survives shell history and conv
 | Reddit OAuth (tuir) | App deleted at reddit.com/prefs/apps | resolved by uninstalling tuir | Client ID + secret were committed in `config/tuir/tuir.cfg:78-79`; tuir is no longer in use and the whole directory was removed in `cba64e4`. Imgur client_id in the same file was also redacted. |
 | AWS Client VPN config (former employer) | Directory removed from HEAD | `cba64e4` | Files contained CA cert (expired 2024-03-18), internal hostname `vpn.intra.linkfire.co`, AWS endpoint ID, and contact email. Cert expiration limited the technical impact; professional-disclosure risk is the real consideration. |
 | Picard.ini + vifminfo state | Untracked from HEAD | `3cd77af` | Recent-paths state embedded `~/Work/helpr/` paths and internal codebase names (smart-assistance, core-ionic2, HelprApp Core Data Flow). Untracking stops new leaks; the values remain in history. |
+| Discogs personal API token | Token disabled at https://www.discogs.com/settings/developers | before 2026-11-30 (exact date not recorded) | Committed in plaintext in `config/beets/config.yaml:143` (added in `f9e96e8`, removed in `cba64e4`). The string is still readable in history across that range, but the credential is dead, so the exposure carries no live risk and history was deliberately left unrewritten. Separate credential from the OAuth `token`/`secret` pair in the gitignored `config/beets/discogs_token.json`, which is what the beets `discogs` plugin actually authenticates with — beets is unaffected. |
 | Gmail app-specific password | Revoked at https://myaccount.google.com/apppasswords and replaced; macOS Keychain entry updated | 2026-06-22 | Exposure was via a verification step — running `mail/scripts/get-gmail-pass.sh` printed the password to stdout (intended for piping into mbsync) and the value entered the conversation buffer. Not a git-history leak. Replacement verified by `mail/scripts/sync-mail.sh` end-to-end. The script's print-to-stdout behaviour is intentional, but it does mean any future verification of the keychain entry should use `… \| wc -c` rather than re-running the script raw. |
 
 ## Commit references in this file
