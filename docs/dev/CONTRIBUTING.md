@@ -372,6 +372,14 @@ All commits now follow the format specified in this guide, providing a clean fou
 - **perf:** Performance improvement
 - **test:** Adding or updating tests
 - **chore:** Maintenance tasks (no src/docs changes)
+- **ci:** CI configuration and workflows
+- **build:** Build system or external dependencies
+- **revert:** Reverts an earlier commit
+
+The last three are part of the Conventional Commits set but were missing from
+this list, while the history already used `ci:` six times deliberately. Listing
+them here was the fix; rewriting those commits to `chore(ci):` would have bent
+the history to match an incomplete rule.
 
 ### Scope
 
