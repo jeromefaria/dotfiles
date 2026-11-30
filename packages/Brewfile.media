@@ -3,17 +3,17 @@
 
 # Video Players
 cask "iina"                      # Modern media player
-cask "vlc"
 cask "obs"                       # OBS Studio for streaming/recording
 cask "plex-media-server"         # Media server
 mas "iMovie", id: 408981434
+brew "mpv"                       # Terminal/minimal video player
 
 # Video Processing & Tools
 brew "ffmpeg"                    # Video/audio converter
 brew "ffmpeg@4"                  # FFmpeg 4.x (for compatibility)
 brew "handbrake"                 # Video transcoder
 brew "yt-dlp"                    # YouTube downloader
-cask "jdownloader"               # Download manager
+brew "ffmpegthumbnailer"         # Video thumbnails
 
 # Video Analysis & Validation
 brew "media-info"
@@ -24,7 +24,6 @@ cask "mkvtoolnix"
 brew "imagemagick"
 brew "gifsicle"                  # GIF optimizer
 brew "optipng"                   # PNG optimizer
-cask "gimp"
 cask "adobe-dng-converter"       # RAW photo converter
 mas "Darkroom", id: 0
 mas "Pixelmator Pro", id: 1289583905
@@ -35,7 +34,6 @@ cask "touchdesigner"             # Visual programming
 
 # Screen Capture & Mirroring
 brew "webkit2png"                # Screenshot websites
-mas "Mirror for Samsung TV", id: 1107644799
 
 # Terminal Media
 brew "libcaca"                   # ASCII graphics
@@ -65,7 +63,6 @@ brew "mdp"                       # Markdown presentations
 # Utilities
 cask "balenaetcher"              # USB/SD card writer
 cask "raspberry-pi-imager"       # Raspberry Pi imager
-cask "wacom-tablet"              # Wacom tablet driver
 cask "displaylink"               # DisplayLink driver
 cask "sony-ps-remote-play"       # PS Remote Play
 cask "steam"                     # Gaming platform

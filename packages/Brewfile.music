@@ -9,7 +9,6 @@ cask "processing"              # Creative coding
 cask "musescore"               # Music notation
 
 # Music Libraries & Tagging
-brew "beets"                   # Music library manager
 brew "cuetools"                # Cue sheet utilities
 brew "shntool"                 # WAVE processing
 brew "exiftool"
@@ -28,10 +27,9 @@ cask "native-access"
 cask "izotope-product-portal"
 cask "softube-central"
 cask "spitfire-audio"
-cask "soundtoys"
 cask "fabfilter-pro-q"
 cask "elektron-overbridge"
-cask "elektron-transfer"
+cask "pluginval"               # Plugin validator
 
 # Music Players & Streaming
 brew "cmus"                    # Terminal music player
@@ -39,9 +37,7 @@ brew "mpd"                     # Music Player Daemon
 brew "musikcube"               # Terminal music player
 brew "websocat"                # Websocket client (for musikcube API)
 brew "nicotine-plus"           # Soulseek client
-cask "spotify"
 cask "lastfm"
-cask "tidal"
 
 # Audio Processing
 brew "portaudio"
@@ -49,5 +45,5 @@ brew "alac"                    # Apple Lossless codec
 brew "libvo-aacenc"
 
 # Music Apps
-mas "Audulus 3", id: 1031667826
+mas "Audulus 4", id: 1592022030
 mas "GarageBand", id: 682658836

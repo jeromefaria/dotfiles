@@ -1,24 +1,22 @@
 # System Utilities
 # macOS system tools, window managers, and enhancements
 
-tap "homebrew/cask-fonts"
-tap "koekeishiya/formulae"
-tap "nikitabobko/aerospace"
+tap "asmvik/formulae"
+tap "nikitabobko/tap"
 
 # Window Management
-brew "koekeishiya/formulae/skhd"  # Hotkey daemon
+brew "asmvik/formulae/skhd"  # Hotkey daemon
 cask "aerospace"                 # Tiling window manager
 cask "rectangle-pro"             # Window manager (replaces spectacle)
-cask "kindavim"                  # System-wide vim bindings
 cask "alt-tab"                   # Windows-style alt-tab
-cask "linearmouse"               # Mouse acceleration
 
 # Input Management
 cask "karabiner-elements"        # Keyboard customization
+cask "raycast"                   # Launcher and command palette
 
 # System Maintenance
-cask "cleanmymac"
 cask "bartender"                 # Menu bar manager
+brew "mole"                      # Cache/leftover cleaner (mo clean)
 
 # System Information & Monitoring
 brew "htop"                      # Process viewer
@@ -28,8 +26,19 @@ brew "dark-mode"                 # Dark mode toggle
 brew "aspell"                    # Spell checker
 brew "macos-term-size"           # Terminal size detection
 
+# Webcam & Capture
+cask "ankerwork"                 # Webcam & audio device control
+
+# Display Control
+brew "ddcctl"                    # External display brightness via DDC/CI
+cask "monitorcontrol"            # Display brightness & volume
+
 # Fonts
 cask "font-awesome-terminal-fonts"
+cask "font-sf-mono"
+cask "font-sf-mono-for-powerline"
+cask "font-symbols-only-nerd-font"
+brew "fontforge"                 # Font editor/converter
 
 # Network Tools
 brew "aria2"                     # Download utility

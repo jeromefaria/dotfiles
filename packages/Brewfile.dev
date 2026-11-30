@@ -10,6 +10,9 @@ brew "go"
 brew "rust"
 brew "erlang"
 brew "php"
+brew "guile"            # Scheme — GNU extension language
+brew "julia"            # Scientific computing
+brew "perl"
 
 # Language Version Managers
 brew "rbenv"
@@ -18,36 +21,36 @@ brew "nvm"              # Node Version Manager
 
 # Package Managers & Build Tools
 brew "pnpm"             # Fast, disk-efficient npm
-brew "yarn"
-brew "npm"
 brew "composer"         # PHP
 brew "luarocks"         # Lua
 brew "gradle"           # Java/Android
 brew "ant"              # Java
 brew "pipx"             # Install Python apps in isolated environments
+brew "cython"           # C extensions for Python
+brew "meson"            # Build system
+brew "webpack"          # JS bundler
 
 # Build Systems & Tools
 brew "cmake"
 brew "autoconf"
 brew "automake"
 brew "libtool"
-brew "pkg-config"
 brew "gcc"
 brew "clang-format"
 brew "bison"
 
 # Editors & IDEs
 brew "neovim"
-brew "vim"
 brew "emacs"
-cask "visual-studio-code"
 cask "claude-code"      # Claude AI code editor
 cask "ghostty"          # Modern terminal emulator
+cask "vimr"             # Neovim GUI
 
 # Code Quality & Formatting
 brew "eslint", link: false
 brew "prettier", link: false
 brew "typescript"
+brew "actionlint"       # Static checker for GitHub Actions workflows
 
 # Development Utilities
 brew "git-flow"
@@ -62,21 +65,19 @@ brew "hyperfine"        # Benchmarking
 brew "tokei"            # Code statistics
 brew "watchman"         # File watching
 brew "broot"            # Directory navigator
+brew "graphviz"         # Graph rendering (dot)
+brew "mkcert"           # Locally trusted dev certificates
 
 # Containers & Virtualization
 brew "docker", link: false
-cask "docker"
-cask "vagrant"
 cask "virtualbox"
+brew "colima"           # Container runtime (Docker Desktop replacement)
+brew "docker-compose"
 
 # Databases & Data Tools
 brew "mysql"
-brew "cassandra"
-cask "sequel-pro"
-cask "robo-3t"          # MongoDB GUI
 
 # Cloud & DevOps
-brew "awscli"
 cask "postman"
 
 # Documentation
@@ -86,13 +87,12 @@ brew "grip"             # GitHub README preview
 brew "multimarkdown"
 
 # Terminal & Multiplexing
-tap "tmux/tmux", "https://github.com/tmux/tmux"
 brew "tmux"
 brew "tmuxinator"
 cask "ghostty"
+cask "hyper"            # Terminal emulator
 
 # Mobile Development
-brew "ios-deploy"
 cask "chromedriver"
 
 # File Managers (Terminal)
@@ -125,9 +125,18 @@ brew "unixodbc"
 brew "krb5"
 brew "thrift"
 
+# Atlassian
+tap "atlassian/acli"
+brew "atlassian/acli/acli"  # Atlassian Cloud CLI
+
 # Git utilities
 brew "lazygit"          # Terminal UI for git
-brew "jez/formulae/git-heatmap"
+brew "git-filter-repo"  # Rewrite repository history
+brew "hub"              # GitHub support for git
+
+# Messaging CLI
+tap "steipete/tap"
+brew "steipete/tap/imsg"    # Send/read iMessage from the terminal
 
 # Productivity CLI
 brew "tldr"             # Simplified man pages

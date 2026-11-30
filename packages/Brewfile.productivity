@@ -3,19 +3,16 @@
 
 # Task & Project Management
 mas "Things", id: 904280696
-mas "Fantastical", id: 975937182
 
 # Note-Taking & Documentation
 cask "obsidian"          # Knowledge base
 cask "raindropio"        # Bookmark manager
 cask "tagspaces"         # File tagging system
-mas "Craft", id: 1487937127
 mas "iA Writer", id: 775737590
 
 # Cloud Storage & Sync
-cask "dropbox"
 cask "google-drive"
-cask "megasync"
+brew "rclone"            # Rsync for cloud storage (drives the iCloud sync)
 
 # Writing & Text Tools
 cask "grammarly-desktop"  # Grammar checker
@@ -30,18 +27,17 @@ mas "Pages", id: 409201541
 
 # File Management
 brew "atool"             # Archive tool wrapper
-brew "fdupes"            # Find duplicates
 brew "jdupes"            # Better fdupes
 brew "ncdu"              # Disk usage analyzer
 brew "tag"               # File tagging
 
 # Terminal Utilities
 tap "nikolaeu/numi"
-brew "cash-cli"          # Currency conversion
 brew "nikolaeu/numi/numi-cli"
 cask "rar"               # RAR archive support
 cask "marta"             # Dual-pane file manager
 mas "TestFlight", id: 899247664
+cask "numi"              # Calculator and unit converter
 
 # Productivity Scripts
 brew "par"               # Paragraph reformatter

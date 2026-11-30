@@ -1,0 +1,33 @@
+# Packages sync-packages.sh should stop asking about, in both directions:
+# suggestions it would keep offering, and Brewfile lines it would keep calling
+# stale. Format: <brew|cask|mas|tap> <name>, one per line.
+#
+# Without this file every run re-offers the same rejected guesses, and the
+# report silts back up into the thing nobody reads — which is the exact failure
+# the rewrite was meant to undo. A line here is a decision, so it carries its
+# reason.
+
+# ── Orphaned build libraries ────────────────────────────────────────────────
+# These are installed on request and depended on by nothing, so `brew leaves`
+# reports them and their descriptions route them to a category. They are
+# leftovers from software since removed. Listing them in a Brewfile would pin a
+# build detail on every fresh machine; `brew install` refetches them on its own
+# if something needs them again.
+brew berkeley-db        # key/value store — nothing installed links it
+brew httpd              # Apache, pulled in by a PHP/web experiment
+brew nghttp2            # HTTP/2 C library, a curl/node build dependency
+brew shared-mime-info   # MIME database, a GTK-stack dependency
+brew tcl-tk             # pulled in by python/ruby builds, never used directly
+brew jpeg               # libjpeg — imagemagick/ffmpeg dependency
+brew libraw             # RAW decoding library, an imagemagick dependency
+
+# ── Installed, but not through Homebrew ─────────────────────────────────────
+# The Brewfile line is still the right record of intent — a fresh machine
+# should get these — but the app is on disk from a direct download, so
+# `brew list --cask` will never see it and the stale check would flag it
+# every run.
+cask google-chrome      # /Applications/Google Chrome.app
+cask obs                # /Applications/OBS.app
+cask displaylink        # /Applications/DisplayLink Manager.app (pkg install)
+cask virtualbox         # /Applications/VirtualBox.app + /usr/local/bin/VBoxManage
+cask mkvtoolnix         # /Applications/MKVToolNix-75.0.0.app
