@@ -21,6 +21,21 @@ brew tcl-tk             # pulled in by python/ruby builds, never used directly
 brew jpeg               # libjpeg — imagemagick/ffmpeg dependency
 brew libraw             # RAW decoding library, an imagemagick dependency
 
+# Verified leaves on 2026-12-01: `brew uses --installed` is empty for every one
+# and no config in this repo references them. Several share an install date,
+# which is the clue to what dragged them in if they ever need explaining:
+# 2026-10-14 brought libfido2, spice-gtk and wxwidgets in one sweep, alongside
+# the half-installed `qt` that is still unresolved.
+brew wxwidgets          # C++ GUI toolkit — nothing installed links it
+brew mbedtls            # TLS library, a build dependency left behind
+brew luajit-openresty   # OpenResty's LuaJIT branch, from an nginx/Lua build
+brew spice-gtk          # SPICE client libraries, from a virtualisation experiment
+brew fdk-aac            # Fraunhofer AAC encoder, an ffmpeg build dependency (2023)
+brew mp4v2              # MP4 read/write library (2023), superseded by ffmpeg
+brew libfido2           # FIDO2/U2F library, an openssh build dependency
+brew libproxy           # proxy configuration library, a GTK-stack dependency
+brew sdl12-compat       # SDL 1.2 shim over SDL 2, from an emulator/game build
+
 # ── Installed, but not through Homebrew ─────────────────────────────────────
 # The Brewfile line is still the right record of intent — a fresh machine
 # should get these — but the app is on disk from a direct download, so

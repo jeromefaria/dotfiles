@@ -43,6 +43,7 @@ brew "bison"
 brew "neovim"
 brew "emacs"
 cask "claude-code"      # Claude AI code editor
+cask "claude"           # Claude desktop app
 cask "ghostty"          # Modern terminal emulator
 cask "vimr"             # Neovim GUI
 
@@ -51,6 +52,7 @@ brew "eslint", link: false
 brew "prettier", link: false
 brew "typescript"
 brew "actionlint"       # Static checker for GitHub Actions workflows
+brew "svgo"             # SVG optimizer (used by svg2css in functions/dev.sh)
 
 # Development Utilities
 brew "git-flow"

@@ -19,6 +19,7 @@ brew "ffmpegthumbnailer"         # Video thumbnails
 brew "media-info"
 brew "mkvalidator"
 cask "mkvtoolnix"
+brew "mkvtoolnix"                # mkvmerge and the rest of the CLI
 
 # Image Processing
 brew "imagemagick"
@@ -49,6 +50,7 @@ brew "pango"                     # Text rendering
 brew "rtmpdump"                  # RTMP streaming
 brew "yasm"                      # Assembler for media codecs
 brew "poppler"                   # PDF rendering
+brew "ghostscript"               # PostScript/PDF interpreter; imagemagick's PDF delegate
 brew "docbook"
 
 # Text/Document Viewers
