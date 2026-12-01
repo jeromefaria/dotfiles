@@ -21,11 +21,14 @@ brew tcl-tk             # pulled in by python/ruby builds, never used directly
 brew jpeg               # libjpeg — imagemagick/ffmpeg dependency
 brew libraw             # RAW decoding library, an imagemagick dependency
 
-# Verified leaves on 2026-12-01: `brew uses --installed` is empty for every one
-# and no config in this repo references them. Several share an install date,
-# which is the clue to what dragged them in if they ever need explaining:
-# 2026-10-14 brought libfido2, spice-gtk and wxwidgets in one sweep, alongside
-# the half-installed `qt` that is still unresolved.
+# Verified leaves on 2026-12-01: `brew uses --installed` is empty for every one,
+# no config in this repo references them, and `git log -S` finds no commit that
+# ever listed them in a Brewfile, so they were never installed from one.
+#
+# Do not read provenance from a receipt date. Homebrew's `time` field is the
+# last install *or upgrade*, so a shared date groups packages upgraded together
+# rather than installed together — 2026-10-14 looks like a sweep but is simply a
+# day 57 formulae were upgraded.
 brew wxwidgets          # C++ GUI toolkit — nothing installed links it
 brew mbedtls            # TLS library, a build dependency left behind
 brew luajit-openresty   # OpenResty's LuaJIT branch, from an nginx/Lua build
