@@ -46,3 +46,10 @@ cask obs                # /Applications/OBS.app
 cask displaylink        # /Applications/DisplayLink Manager.app (pkg install)
 cask virtualbox         # /Applications/VirtualBox.app + /usr/local/bin/VBoxManage
 cask mkvtoolnix         # /Applications/MKVToolNix-75.0.0.app
+
+# ── Taps that should never be listed ───────────────────────────────────────
+# A tap normally belongs in whichever Brewfile lists a package from it, but
+# homebrew/cask is built into Homebrew and is tapped on every machine without
+# anyone asking. Writing it into a Brewfile records a fact about Homebrew
+# rather than a choice of ours, so the report should stop raising it.
+tap homebrew/cask
