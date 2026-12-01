@@ -25,6 +25,7 @@ brew "mkvtoolnix"                # mkvmerge and the rest of the CLI
 brew "imagemagick"
 brew "gifsicle"                  # GIF optimizer
 brew "optipng"                   # PNG optimizer
+brew "jpegoptim"                 # JPEG optimizer
 cask "adobe-dng-converter"       # RAW photo converter
 mas "Darkroom", id: 0
 mas "Pixelmator Pro", id: 1289583905

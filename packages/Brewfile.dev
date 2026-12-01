@@ -46,6 +46,7 @@ cask "claude-code"      # Claude AI code editor
 cask "claude"           # Claude desktop app
 cask "ghostty"          # Modern terminal emulator
 cask "vimr"             # Neovim GUI
+brew "macvim"           # Vim GUI; also provides the vim/vi/view on PATH
 
 # Code Quality & Formatting
 brew "eslint", link: false
@@ -69,6 +70,7 @@ brew "watchman"         # File watching
 brew "broot"            # Directory navigator
 brew "graphviz"         # Graph rendering (dot)
 brew "mkcert"           # Locally trusted dev certificates
+brew "tree-sitter-cli"  # Required by nvim-treesitter (main branch) to build parsers
 
 # Containers & Virtualization
 brew "docker", link: false

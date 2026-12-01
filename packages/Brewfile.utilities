@@ -20,6 +20,7 @@ brew "mole"                      # Cache/leftover cleaner (mo clean)
 
 # System Information & Monitoring
 brew "htop"                      # Process viewer
+brew "smartmontools"             # SMART disk health (smartctl)
 brew "blueutil"                  # Bluetooth control
 brew "m-cli"                     # macOS CLI
 brew "dark-mode"                 # Dark mode toggle
