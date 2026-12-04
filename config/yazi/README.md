@@ -316,11 +316,18 @@ exist — visibly wrong rather than wrong-but-plausible.
 
 Openers define how to open different file types.
 
+> **Placeholders, and the one trap in them.** Yazi 26 substitutes the selected
+> paths into `run` as `%s` (or `%sN` for the N-th file); it no longer passes them
+> as Unix argv, so the old `"$@"` form opens nothing. `%s` arrives **already
+> shell-quoted**, so never add quotes of your own — `nvim "%s"` expands to
+> `nvim "'/path'"`, and nvim treats the apostrophes as part of the filename and
+> opens a blank buffer under that name. Write `%s` bare.
+
 #### Edit (Text Files)
 
 ```toml
 edit = [
-  { run = '$EDITOR "$@"', block = true, for = "unix" },
+  { run = 'nvim %s', block = true, for = "unix" },
 ]
 ```
 
@@ -332,7 +339,7 @@ Opens text files in your `$EDITOR` (Neovim, Vim, etc.)
 
 ```toml
 open = [
-  { run = 'open "$@"', desc = "Open", for = "macos" },
+  { run = 'open %s', desc = "Open", for = "macos" },
 ]
 ```
 
@@ -368,7 +375,7 @@ Extracts archives to current directory using `unar`.
 
 ```toml
 play = [
-  { run = 'mpv "$@"', orphan = true, for = "unix" },
+  { run = 'mpv %s', orphan = true, for = "unix" },
   { run = '''mediainfo "$1"; echo "Press enter to exit"; read''',
     block = true, desc = "Show media info", for = "unix" },
 ]
@@ -383,7 +390,7 @@ play = [
 
 | Parameter | Meaning | Example |
 |-----------|---------|---------|
-| `run` | Command to execute | `'open "$@"'` |
+| `run` | Command to execute | `'open %s'` |
 | `block` | Block UI until complete | `true` / `false` |
 | `orphan` | Run detached from yazi | `true` / `false` |
 | `desc` | Description shown in menu | `"Open with MPV"` |
@@ -456,7 +463,7 @@ To add a custom opener for specific files:
 # 1. Define the opener
 [opener]
 sublime = [
-  { run = 'subl "$@"', orphan = true, desc = "Sublime Text" },
+  { run = 'subl %s', orphan = true, desc = "Sublime Text" },
 ]
 
 # 2. Add to rules
