@@ -34,37 +34,40 @@ overwrite_title = "Overwrite file: {url}?"
 
 [opener]
 edit = [
-	# Yazi 26 dropped Unix argv passing: files come in via `%s`/`%*` template
-	# substitution, not `$@`. `$EDITOR "$@"` therefore launched nvim empty.
+	# Yazi 26 passes files by template substitution rather than Unix argv, and
+	# `%s` arrives already shell-quoted. Never wrap it in quotes of your own:
+	# `nvim "%s"` expands to `nvim "'/path'"`, so nvim takes the apostrophes as
+	# part of the filename and opens an empty buffer under that name. Bare `%s`
+	# is the form every example in the yazi docs uses.
 	# Hardcoded `nvim` also removes a footgun if $EDITOR ever drifts.
-	{ run = 'nvim "%s"',    block = true, desc = "Edit", for = "unix" },
+	{ run = 'nvim %s',      block = true, desc = "Edit", for = "unix" },
 	{ run = 'code "%*"',    orphan = true, desc = "Code", for = "windows" },
 ]
 open = [
-	{ run = 'xdg-open "%s"',             desc = "Open", for = "linux" },
-	{ run = 'open "%s"',                 desc = "Open", for = "macos" },
+	{ run = 'xdg-open %s',               desc = "Open", for = "linux" },
+	{ run = 'open %s',                   desc = "Open", for = "macos" },
 	{ run = 'start "%1"', orphan = true, desc = "Open", for = "windows" },
 ]
 reveal = [
-	{ run = 'open -R "%s"',                       desc = "Reveal in Finder", for = "macos" },
+	{ run = 'open -R %s',                         desc = "Reveal in Finder", for = "macos" },
 	{ run = 'explorer /select,%1', orphan = true, desc = "Reveal", for = "windows" },
 ]
 extract = [
-	{ run = 'unar "%s"', desc = "Extract here", for = "unix" },
+	{ run = 'unar %s',   desc = "Extract here", for = "unix" },
 	{ run = 'unar "%1"', desc = "Extract here", for = "windows" },
 ]
 play = [
-	{ run = 'mpv --force-window "%s"', orphan = true, desc = "Play", for = "unix" },
+	{ run = 'mpv --force-window %s', orphan = true, desc = "Play", for = "unix" },
 	{ run = 'mpv "%1"', orphan = true, desc = "Play", for = "windows" },
 ]
 exif = [
-	{ run = '''exiftool "%s"; echo "\nPress enter to exit"; read''', block = true, desc = "EXIF info", for = "unix" },
+	{ run = '''exiftool %s; echo "\nPress enter to exit"; read''', block = true, desc = "EXIF info", for = "unix" },
 ]
 mediainfo = [
-	{ run = '''mediainfo "%s"; echo "\nPress enter to exit"; read''', block = true, desc = "Media info", for = "unix" },
+	{ run = '''mediainfo %s; echo "\nPress enter to exit"; read''', block = true, desc = "Media info", for = "unix" },
 ]
 pager = [
-	{ run = 'less -R "%s"', block = true, desc = "View in pager", for = "unix" },
+	{ run = 'less -R %s', block = true, desc = "View in pager", for = "unix" },
 ]
 
 [open]
