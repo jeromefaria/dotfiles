@@ -140,4 +140,18 @@ return {
     "godlygeek/tabular",
     cmd = "Tabularize",
   },
+
+  -- CSV/TSV column alignment. Unlike Tabularize this never rewrites the buffer:
+  -- the columns are virtual text, so the file's bytes are untouched and quoted
+  -- fields containing the delimiter stay intact.
+  {
+    "hat0uma/csvview.nvim",
+    cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
+    keys = {
+      { "<leader>C", "<cmd>CsvViewToggle<cr>", desc = "CSV View Toggle" },
+    },
+    opts = {
+      view = { display_mode = "border" },
+    },
+  },
 }
