@@ -1,0 +1,30 @@
+# Mole Whitelist - Protected paths won't be deleted
+# mole_whitelist_format=2
+# Saved selections replace optional defaults; built-in safety protections still apply.
+# Add one pattern per line to keep items safe.
+
+~/.gradle/caches/*
+~/.gradle/daemon/*
+~/Library/Caches/tealdeer/tldr-pages
+~/Library/Caches/tlrc
+~/Library/Caches/ms-playwright
+~/Library/Caches/camoufox*
+~/Library/Caches/Cypress*
+~/Library/Caches/com.nssurge.surge-mac/*
+~/Library/Application Support/com.nssurge.surge-mac/*
+FINDER_METADATA
+DS_STORE
+/Users/jeromefaria/.ollama/models/*
+/Users/jeromefaria/Library/Caches/JetBrains*
+/Users/jeromefaria/Library/Caches/com.jetbrains.toolbox*
+/Users/jeromefaria/Library/Application Support/JetBrains*
+/Users/jeromefaria/Library/Caches/com.apple.finder
+/Users/jeromefaria/Library/Mobile Documents*
+
+# Backup job logs. These are the only record of why a silent skip happened
+# (drive unmounted, untrusted network), and mole had removed both six times —
+# most recently mid-incident, destroying the mount history needed to date an
+# enclosure dropout. The markers under ~/Library/Application Support survive
+# already; these are the logs that did not.
+~/Library/Logs/audio-backup
+~/Library/Logs/audio-volume-guard

@@ -58,8 +58,12 @@ config/MusicBrainz/.Picard.ini.synclock
 config/MusicBrainz/Picard*.ini
 config/vifm/vifminfo
 
-# mole disk-cleaner: local config/logs, not tracked
-config/mole/
+# mole disk-cleaner: local config/logs, not tracked.
+# The whitelist is the exception: it names paths mole must never delete
+# (it has eaten ~/Library/Logs/audio-backup six times), so it is tracked
+# and follows the machine. Everything else here is generated.
+config/mole/*
+!config/mole/whitelist
 
 # 1Password: local telemetry marker, not tracked
 config/1Password/
